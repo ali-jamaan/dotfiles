@@ -35,7 +35,7 @@ dotfiles/
 ### Option 1: Using `install.sh` (Recommended, zero dependencies)
 
 ```bash
-git clone https://github.com/<your-username>/dotfiles.git ~/dotfiles
+git clone https://github.com/ali-jamaan/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./install.sh
 ```
@@ -45,7 +45,7 @@ Existing files at `~/.vimrc`, `~/.vim/autoload`, or `~/.vim/config` are automati
 ### Option 2: Using GNU Stow
 
 ```bash
-git clone https://github.com/<your-username>/dotfiles.git ~/dotfiles
+git clone https://github.com/ali-jamaan/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 stow vim
 ```
