@@ -1,0 +1,92 @@
+# Dotfiles
+
+Personal configuration repository for **Vim** and future tools (e.g., Neovim, Noctalia, shell).
+Organized into one folder per application so you can set up a new machine with a single clone.
+
+## Repository Structure
+
+```text
+dotfiles/
+├── .gitignore
+├── install.sh              # Zero-dependency symlink installer
+├── README.md
+└── vim/                    # Vim configuration (GNU Stow compatible)
+    ├── .vimrc              # Entry point (sets <Space> leader & loads config/*.vim)
+    └── .vim/
+        ├── autoload/
+        │   └── plug.vim    # vim-plug plugin manager
+        └── config/
+            ├── 01-options.vim   # Editor options, UI, indentation, persistent undo/swap
+            ├── 02-plugins.vim   # Plugins (gruvbox, commentary, nerdtree, fzf)
+            ├── 03-keyhelp.vim   # Interactive keybind help popup & FZF search
+            └── 04-keybinds.vim  # Keybindings
+```
+
+---
+
+## Installation
+
+### Prerequisites
+
+* **Git**
+* **Vim** (with `+termguicolors` / `popupwin` support recommended)
+* Optional: **GNU Stow** (if you prefer `stow` over `install.sh`), **fzf** (if not installed via system package, `vim-plug` installs it automatically)
+
+### Option 1: Using `install.sh` (Recommended, zero dependencies)
+
+```bash
+git clone https://github.com/<your-username>/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./install.sh
+```
+
+Existing files at `~/.vimrc`, `~/.vim/autoload`, or `~/.vim/config` are automatically backed up with a `.bak.<timestamp>` suffix before symlinking.
+
+### Option 2: Using GNU Stow
+
+```bash
+git clone https://github.com/<your-username>/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+stow vim
+```
+
+### Install Vim Plugins
+
+After linking the configuration, install the plugins using `vim-plug`:
+
+```bash
+vim +PlugInstall +qall
+```
+
+Or open `vim` and run `:PlugInstall`.
+
+---
+
+## Using the Vim Configuration
+
+* **Leader key:** `<Space>`
+* **Built-in Help:**
+  * `<Space>?` — Show the full keybind cheat-sheet popup
+  * `<Space>fk` — Search keybindings interactively with FZF
+* **Included Plugins:**
+  * [`morhetz/gruvbox`](https://github.com/morhetz/gruvbox) — Colorscheme (dark background, 24-bit color)
+  * [`tpope/vim-commentary`](https://github.com/tpope/vim-commentary) — Comment/uncomment lines (`gcc`, `gc`)
+  * [`preservim/nerdtree`](https://github.com/preservim/nerdtree) — File explorer sidebar
+  * [`junegunn/fzf.vim`](https://github.com/junegunn/fzf.vim) — Fuzzy finder for files, buffers, and keybindings
+* **Persistence:** Undo history and swap files are stored cleanly in `~/.vim/undo` and `~/.vim/swap` (created automatically on first launch).
+
+---
+
+## Adding More Tools Later
+
+To add another app (for example `nvim` or `noctalia`), mirror its path relative to `~`:
+
+```text
+dotfiles/
+├── nvim/
+│   └── .config/nvim/...
+└── noctalia/
+    └── .config/noctalia/...
+```
+
+Then add a corresponding `install_<app>()` function to `install.sh` (or run `stow <app>`).

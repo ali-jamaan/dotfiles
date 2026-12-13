@@ -1,0 +1,14 @@
+# Vim runtime, backup, and plugin directories
+*.swp
+*.swo
+*.bak
+*~
+.viminfo
+.netrwhist
+vim/.vim/plugged/
+vim/.vim/swap/
+vim/.vim/undo/
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
