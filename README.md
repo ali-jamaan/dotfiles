@@ -1,6 +1,6 @@
 # Dotfiles
 
-Personal configuration repository for **Vim** and future tools (e.g., Neovim, Noctalia, shell).
+Personal configuration repository for **Vim**, **Zsh**, and **Bash**.
 Organized into one folder per application so you can set up a new machine with a single clone.
 
 ## Repository Structure
@@ -8,8 +8,17 @@ Organized into one folder per application so you can set up a new machine with a
 ```text
 dotfiles/
 ├── .gitignore
-├── install.sh              # Zero-dependency symlink installer
+├── install.sh              # Zero-dependency symlink installer (vim, zsh, bash)
+├── rollback.sh             # Restores .bak.<timestamp> backups and removes symlinks
 ├── README.md
+├── common/
+│   └── exports_aliases.sh  # Shared environment exports, PATH, and aliases (Bash + Zsh)
+├── zsh/
+│   ├── .zshrc              # Oh My Zsh, conda, bun completions & shared exports
+│   └── .zsh_profile        # Sources ~/.zshrc
+├── bash/
+│   ├── .bashrc             # System/bashrc.d sourcing & shared exports
+│   └── .bash_profile       # Sources ~/.bashrc
 └── vim/                    # Vim configuration (GNU Stow compatible)
     ├── .vimrc              # Entry point (sets <Space> leader & loads config/*.vim)
     └── .vim/
@@ -37,10 +46,20 @@ dotfiles/
 ```bash
 git clone https://github.com/ali-jamaan/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-./install.sh
+./install.sh          # Install all (vim, zsh, bash)
+# Or install specific apps:
+./install.sh zsh bash
 ```
 
-Existing files at `~/.vimrc`, `~/.vim/autoload`, or `~/.vim/config` are automatically backed up with a `.bak.<timestamp>` suffix before symlinking.
+Existing files at `~/.vimrc`, `~/.vim/autoload`, `~/.vim/config`, `~/.zshrc`, `~/.zsh_profile`, `~/.bashrc`, or `~/.bash_profile` are automatically backed up with a `.bak.<timestamp>` suffix before symlinking.
+
+To undo and restore the most recent backups:
+
+```bash
+./rollback.sh         # Roll back all apps
+# Or roll back specific apps:
+./rollback.sh zsh bash
+```
 
 ### Option 2: Using GNU Stow
 
