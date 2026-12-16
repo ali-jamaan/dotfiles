@@ -48,6 +48,7 @@ call KeyMap('n', '<leader>x', ':wq<CR>', 'Files & Exit', 'Save and quit current 
 call KeyMap('n', '<leader>Q', ':qa!<CR>', 'Files & Exit', 'Force quit all without saving')
 call KeyMap('n', '<leader>e', ':NERDTreeToggle<CR>', 'Files & Exit', 'Toggle NERDTree file sidebar')
 call KeyMap('n', '<leader>E', ':Ex<CR>', 'Files & Exit', 'Open built-in netrw file explorer')
+call KeyMap('n', '<leader>pv', ':Ex<CR>', 'Files & Exit', 'Open built-in netrw file explorer')
 
 " ============================================================================
 " 3. Fuzzy Finding (FZF)
