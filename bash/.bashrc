@@ -46,7 +46,7 @@ _bash_prompt_cmd() {
     fi
   fi
 
-  PS1="${arrow_color}➜\[\e[0m\]  \[\e[36m\]\W\[\e[0m\]${git_part} "
+  PS1="\u ${arrow_color}➜\[\e[0m\]  \[\e[36m\]\W\[\e[0m\]${git_part} "
 }
 PROMPT_COMMAND=_bash_prompt_cmd
 

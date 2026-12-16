@@ -16,6 +16,9 @@ if [ -f "$ZSH/oh-my-zsh.sh" ]; then
   source "$ZSH/oh-my-zsh.sh"
 fi
 
+# Show username before the prompt
+PROMPT="%n ${PROMPT}"
+
 # Load shared exports and aliases from dotfiles/common/exports_aliases.sh
 _dotfiles_dir="${${(%):-%x}:A:h:h}"
 if [ -f "$_dotfiles_dir/common/exports_aliases.sh" ]; then
