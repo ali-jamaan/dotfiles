@@ -14,10 +14,10 @@ dotfiles/
 ├── common/
 │   └── exports_aliases.sh  # Shared environment exports, PATH, and aliases (Bash + Zsh)
 ├── zsh/
-│   ├── .zshrc              # Oh My Zsh, conda, bun completions & shared exports
+│   ├── .zshrc              # Oh My Zsh, conda, bun completions, shared exports & ~/.zsh_local
 │   └── .zsh_profile        # Sources ~/.zshrc
 ├── bash/
-│   ├── .bashrc             # System/bashrc.d sourcing & shared exports
+│   ├── .bashrc             # robbyrussell-style prompt, conda, shared exports & ~/.bash_local
 │   └── .bash_profile       # Sources ~/.bashrc
 └── vim/                    # Vim configuration (GNU Stow compatible)
     ├── .vimrc              # Entry point (sets <Space> leader & loads config/*.vim)
@@ -93,6 +93,15 @@ Or open `vim` and run `:PlugInstall`.
   * [`preservim/nerdtree`](https://github.com/preservim/nerdtree) — File explorer sidebar
   * [`junegunn/fzf.vim`](https://github.com/junegunn/fzf.vim) — Fuzzy finder for files, buffers, and keybindings
 * **Persistence:** Undo history and swap files are stored cleanly in `~/.vim/undo` and `~/.vim/swap` (created automatically on first launch).
+
+---
+
+## Local Machine Overrides
+
+To add machine-specific exports, aliases, or settings without modifying tracked files:
+
+* **Zsh:** create `~/.zsh_local` (or `~/.zshrc.local`) — automatically sourced by `zsh/.zshrc`.
+* **Bash:** create `~/.bash_local` (or `~/.bashrc.local`) — automatically sourced by `bash/.bashrc`.
 
 ---
 

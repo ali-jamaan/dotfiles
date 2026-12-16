@@ -13,3 +13,9 @@ vim/.vim/undo/
 # OS / Editor clutter
 .DS_Store
 Thumbs.db
+
+# Local machine-specific shell overrides
+.zsh_local
+.zshrc.local
+.bash_local
+.bashrc.local

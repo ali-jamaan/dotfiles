@@ -43,3 +43,9 @@ if [ -f "$HOME/.local/anaconda3/bin/conda" ]; then
   unset __conda_setup
 fi
 # <<< conda initialize <<<
+
+# Load local machine-specific overrides (not tracked in git)
+for _local_rc in "$HOME/.zsh_local" "$HOME/.zshrc.local"; do
+  [ -f "$_local_rc" ] && source "$_local_rc"
+done
+unset _local_rc
